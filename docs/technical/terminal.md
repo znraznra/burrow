@@ -1,21 +1,21 @@
 # Terminal (`lapin-ux-terminal`)
 
-Lapin Terminal is based on [COSMIC Terminal](https://github.com/pop-os/cosmic-term) (tag
-epoch-1.11.0, pinned commit `699ac42`), shown to people as **Terminal**. It is carried as a patch
+Burrow is based on [COSMIC Terminal](https://github.com/pop-os/cosmic-term) (tag
+epoch-1.11.0, pinned commit `699ac42`), shown to people as **Burrow**. It is carried as a patch
 set in `packaging/lapin-ux-terminal/` and built by `packaging/arch/PKGBUILD`
 (`cd packaging/arch && makepkg -sfi`; the `-f` matters after a `git pull`, because the version
 number stays the same and `makepkg` would otherwise reinstall the old build). Until
-7 December 2026 it was a patch set on Alacritty v0.17.0.
+7 December 2026 it was a patch set on Alacritty v0.17.0. Until 13 December 2026 it was called Lapin Terminal.
 
 ## Names
 Own names everywhere, so nothing collides with a user's own `cosmic-terminal` or `alacritty`
 package:
 
-| | Lapin Terminal | COSMIC Terminal |
+| | Burrow | COSMIC Terminal |
 |---|---|---|
 | Binary | `lapin-ux-terminal` | `cosmic-term` |
 | App ID / window class | `dev.lapinux.Terminal` | `com.system76.CosmicTerm` |
-| Window title | Terminal | COSMIC Terminal |
+| Window title | Burrow | COSMIC Terminal |
 | Settings | `~/.config/cosmic/dev.lapinux.Terminal/v1/` | `~/.config/cosmic/com.system76.CosmicTerm/v1/` |
 | Icon | `dev.lapinux.Terminal` (the `>_` icon) | `com.system76.CosmicTerm` |
 | `TERM` | `xterm-256color` | `xterm-256color` |
@@ -28,10 +28,10 @@ or changed. Terminal reads the desktop's light or dark theme, and never writes i
 `src/lapin.rs` holds the gate: `lapin::enabled()` is true when `XDG_CURRENT_DESKTOP` contains
 `LapinUX`, or `LAPIN_UX_TERMINAL=1` forces it. Inside it, Terminal draws the Lapin look:
 
-- A title bar with the app icon and "Terminal" on the left, and minimise, maximise and close.
+- A title bar with the app icon and "Burrow" on the left, and minimise, maximise and close.
 - Tabs with a close button and a + button for a new tab.
 - A menu with New tab, New window, Settings and About.
-- A Settings window (appearance, font, profile, behaviour) and an About Lapin Terminal window.
+- A Settings window (appearance, font, profile, behaviour) and an About Burrow window.
 - Colours from Lapin UX's scheme, light or dark as the desktop is set.
 
 Outside it, Terminal behaves like stock COSMIC Terminal under its own names.
@@ -46,7 +46,7 @@ pasting: the shortcut, the primary selection, middle-click and drag and drop. Te
 pasted straight away.
 
 ## Default terminal
-Installing Terminal changes no default app. To make it the default, pick it in Settings > Apps >
+Installing Burrow changes no default app. To make it the default, pick Burrow in Settings > Apps >
 Default apps > Terminal, which lists it because its desktop entry is a `TerminalEmulator`. That
 is an ordinary choice of the user, so other desktops that read the same default see it too.
 
@@ -59,7 +59,7 @@ is an ordinary choice of the user, so other desktops that read the same default 
 - Lapin UX does not install Terminal and does not list it as a Lapin package. Terminal changes
   no shared setting, so Lapin UX's uninstall has nothing of it to restore.
 - Uninstall: `sudo pacman -R lapin-ux-terminal`. Your Terminal settings in
-  `~/.config/cosmic/dev.lapinux.Terminal` are kept. If you had picked Terminal as your default, pick
+  `~/.config/cosmic/dev.lapinux.Terminal` are kept. If you had picked Burrow as your default, pick
   another one in Settings afterwards.
 
 ## Rebuilding and upstream

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Znra <arnz.lee16@gmail.com>
 Date: Tue, 8 Dec 2026 17:45:35 +0800
-Subject: [PATCH 4/4] Lapin Terminal: no blank first tab
+Subject: [PATCH 4/4] Burrow: no blank first tab
 
 The first shell arrived while Lapin's tab list already held an empty
 placeholder tab, so a new tab was added beside it and the window opened
@@ -12,7 +12,7 @@ terminal.
  1 file changed, 15 insertions(+), 5 deletions(-)
 
 diff --git a/src/lapin.rs b/src/lapin.rs
-index f7e5a9a..7c4c157 100644
+index 3dbffc3..f0a86b3 100644
 --- a/src/lapin.rs
 +++ b/src/lapin.rs
 @@ -391,13 +391,23 @@ impl App {

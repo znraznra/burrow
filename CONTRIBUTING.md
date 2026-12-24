@@ -1,6 +1,6 @@
-# Contributing to Lapin Terminal
+# Contributing to Burrow
 
-Thanks for wanting to help. Lapin Terminal is the optional terminal for [Lapin UX](https://github.com/znraznra/lapin-ux), a desktop for people who just want things to work. You don't have to write code to make it better. Testing it and telling us what broke is just as valuable.
+Thanks for wanting to help. Burrow is the optional terminal for [Lapin UX](https://github.com/znraznra/lapin-ux), a desktop for people who just want things to work. You don't have to write code to make it better. Testing it and telling us what broke is just as valuable.
 
 Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. Security problems follow the [Security Policy](SECURITY.md), not a public issue.
 
@@ -8,12 +8,12 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. Security problems f
 
 - **Test it on your own computer** and report what doesn't work. Much of it can only be checked on a real display. The [testing guide](TESTING.md) lists what still needs a look.
 - **Fix or improve the docs**: the README, the files in [`docs/`](docs/), the testing guide.
-- **Pick up a bug or a feature** from the [issue list](https://github.com/znraznra/lapin-terminal/issues).
-- **Help others** by answering questions in [Discussions](https://github.com/znraznra/lapin-terminal/discussions).
+- **Pick up a bug or a feature** from the [issue list](https://github.com/znraznra/burrow/issues).
+- **Help others** by answering questions in [Discussions](https://github.com/znraznra/burrow/discussions).
 
 ## Reporting a bug
 
-1. Check the [open issues](https://github.com/znraznra/lapin-terminal/issues) first. If it's there, add what you know to it.
+1. Check the [open issues](https://github.com/znraznra/burrow/issues) first. If it's there, add what you know to it.
 2. Otherwise open a new issue with the **Bug report** template.
 3. Tell us how you ran it, which shell and programs were running, and what you did before the problem appeared.
 4. Attach the log file `dev.lapinux.Terminal-*.log` from `/tmp` if there is one.
@@ -65,8 +65,8 @@ Lapin UX is described as a desktop you already know how to use, with a zero lear
 
 ## Licence
 
-Lapin Terminal is GPL-3.0-only, see [LICENSE](LICENSE): its own files, the patches in `packaging/lapin-ux-terminal/` and the built program. COSMIC Terminal is GPL-3.0-only too. By sending a change you agree that it is released under GPL-3.0-only. Third-party assets keep their own licences, listed in [CREDITS.md](CREDITS.md). Please don't add anything you don't have the right to share, and don't add Microsoft logos, artwork or proprietary fonts.
+Burrow is GPL-3.0-only, see [LICENSE](LICENSE): its own files, the patches in `packaging/lapin-ux-terminal/` and the built program. COSMIC Terminal is GPL-3.0-only too. By sending a change you agree that it is released under GPL-3.0-only. Third-party assets keep their own licences, listed in [CREDITS.md](CREDITS.md). Please don't add anything you don't have the right to share, and don't add Microsoft logos, artwork or proprietary fonts.
 
 ## Questions
 
-Ask in [Discussions](https://github.com/znraznra/lapin-terminal/discussions). No question is too basic.
+Ask in [Discussions](https://github.com/znraznra/burrow/discussions). No question is too basic.

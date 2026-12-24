@@ -1,6 +1,6 @@
 # Maintainer: Lapin UX contributors
 #
-# Lapin Terminal: based on COSMIC Terminal (https://github.com/pop-os/cosmic-term), shown as "Terminal".
+# Burrow: based on COSMIC Terminal (https://github.com/pop-os/cosmic-term), shown as "Burrow".
 #
 # Optional. COSMIC Terminal epoch-1.11.0 (pinned commit) plus the patches in
 # packaging/lapin-ux-terminal. It has its own names (app ID dev.lapinux.Terminal, config in
@@ -16,7 +16,7 @@ pkgver=1.11.0
 pkgrel=1
 pkgdesc="Terminal for Lapin UX (based on COSMIC Terminal)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/znraznra/lapin-terminal"
+url="https://github.com/znraznra/burrow"
 license=('GPL-3.0-only')
 depends=('gcc-libs' 'glibc' 'libxkbcommon' 'wayland')
 makedepends=('cargo' 'git' 'just' 'clang' 'pkgconf')

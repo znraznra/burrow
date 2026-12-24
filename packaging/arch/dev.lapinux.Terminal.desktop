@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Terminal
+Name=Burrow
 GenericName=Terminal
 Comment=Run commands in a window
 Exec=lapin-ux-terminal

@@ -1,10 +1,10 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Znra <arnz.lee16@gmail.com>
 Date: Mon, 7 Dec 2026 21:47:28 +0800
-Subject: [PATCH 2/4] Lapin Terminal: Lapin look
+Subject: [PATCH 2/4] Burrow: Lapin look
 
 In a Lapin session (XDG_CURRENT_DESKTOP contains LapinUX, or
-LAPIN_UX_TERMINAL=1) the window follows the Lapin Terminal design: its
+LAPIN_UX_TERMINAL=1) the window follows the Burrow design: its
 own title bar with the app icon on the left, window tabs with a new-tab
 button and profile menu, a status bar, a Settings sheet (appearance,
 colour schemes, font, line spacing, scrollback, shell) and an About
@@ -23,11 +23,11 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  src/terminal.rs       |   16 +-
  src/terminal_box.rs   |   22 +
  src/terminal_theme.rs |   22 +
- 8 files changed, 2032 insertions(+), 38 deletions(-)
+ 8 files changed, 2029 insertions(+), 41 deletions(-)
  create mode 100644 src/lapin.rs
 
 diff --git a/Cargo.toml b/Cargo.toml
-index c2d4b96..25fe111 100644
+index aef83c6..1582806 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -22,7 +22,7 @@ regex = "1"
@@ -40,7 +40,7 @@ index c2d4b96..25fe111 100644
  clap_lex = "0.7"
  # Internationalization
 diff --git a/src/config.rs b/src/config.rs
-index caedf4d..873538c 100644
+index caedf4d..4d4e807 100644
 --- a/src/config.rs
 +++ b/src/config.rs
 @@ -26,6 +26,14 @@ pub enum AppTheme {
@@ -68,7 +68,7 @@ index caedf4d..873538c 100644
 +    /// Lines kept in the scrollback of each terminal.
 +    #[serde(default = "default_scrollback_lines")]
 +    pub scrollback_lines: u32,
-+    /// Lapin Terminal: the shell for new tabs. Empty means the login shell.
++    /// Burrow: the shell for new tabs. Empty means the login shell.
 +    #[serde(default)]
 +    pub lapin_shell: String,
 +}
@@ -109,7 +109,7 @@ index caedf4d..873538c 100644
 +        }
 +    }
 +
-+    /// Lapin Terminal: in the Lapin session, start from the Lapin colour schemes.
++    /// Burrow: in the Lapin session, start from the Lapin colour schemes.
 +    fn lapin_defaults(mut self) -> Self {
 +        if crate::lapin::enabled() {
 +            self.syntax_theme_dark = crate::lapin::SCHEME_DARK.to_string();
@@ -135,20 +135,20 @@ index caedf4d..873538c 100644
          color_scheme_kind: ColorSchemeKind,
          profile_id_opt: Option<ProfileId>,
      ) -> (String, ColorSchemeKind) {
-+        // Lapin Terminal: the colour scheme is one setting for the whole window.
++        // Burrow: the colour scheme is one setting for the whole window.
 +        let profile_id_opt = profile_id_opt.filter(|_| !crate::lapin::enabled());
          let theme_name = match profile_id_opt.and_then(|profile_id| self.profiles.get(&profile_id))
          {
              Some(profile) => match color_scheme_kind {
 diff --git a/src/lapin.rs b/src/lapin.rs
 new file mode 100644
-index 0000000..e42baac
+index 0000000..7f2161a
 --- /dev/null
 +++ b/src/lapin.rs
 @@ -0,0 +1,1817 @@
 +// SPDX-License-Identifier: GPL-3.0-only
 +
-+//! Lapin Terminal: the window look used inside the Lapin UX session.
++//! Burrow: the window look used inside the Lapin UX session.
 +//!
 +//! Outside the Lapin session nothing in this module is used and the program
 +//! behaves like COSMIC Terminal under its own names.
@@ -1027,7 +1027,7 @@ index 0000000..e42baac
 +        let icon = app_icon(p, 18.0, 5.0, 9.0, Weight::Bold);
 +        let title = widget::row::with_children(vec![
 +            icon,
-+            text("Terminal")
++            text("Burrow")
 +                .size(13.0)
 +                .font(cosmic::font::semibold())
 +                .class(theme::Text::Color(p.muted))
@@ -1296,7 +1296,7 @@ index 0000000..e42baac
 +                item("Close pane", "Ctrl+Shift+W", MenuAction::ClosePane),
 +                separator.into(),
 +                item("Settings…", "Ctrl+,", MenuAction::Settings),
-+                item("About Lapin Terminal", "", MenuAction::About),
++                item("About Burrow", "", MenuAction::About),
 +            ])
 +            .width(Length::Fixed(270.0)),
 +        )
@@ -1543,7 +1543,7 @@ index 0000000..e42baac
 +
 +        let body = widget::column::with_children(vec![
 +            app_icon(p, 64.0, 16.0, 26.0, Weight::Semibold),
-+            text("Lapin Terminal")
++            text("Burrow")
 +                .size(18.0)
 +                .font(cosmic::font::semibold())
 +                .class(theme::Text::Color(p.fg))
@@ -1964,7 +1964,7 @@ index 0000000..e42baac
 +    }
 +}
 diff --git a/src/main.rs b/src/main.rs
-index 3c1e69f..ebc3751 100644
+index 7b3f92e..beaf73c 100644
 --- a/src/main.rs
 +++ b/src/main.rs
 @@ -58,6 +58,8 @@ mod icon_cache;
@@ -2004,7 +2004,7 @@ index 3c1e69f..ebc3751 100644
 -    term_event_tx_opt:
 -        Option<mpsc::UnboundedSender<(pane_grid::Pane, segmented_button::Entity, TermEvent)>>,
 +    term_event_tx_opt: Option<mpsc::UnboundedSender<terminal::TermEventMsg>>,
-+    /// Lapin Terminal: window tabs and sheets, present only in the Lapin session.
++    /// Burrow: window tabs and sheets, present only in the Lapin session.
 +    lapin: Option<lapin::State>,
      startup_options: Option<tty::Options>,
      term_config: term::Config,
@@ -2098,19 +2098,19 @@ index 3c1e69f..ebc3751 100644
                                  current_pane,
                                  entity,
                                  term_event_tx.clone(),
-@@ -1844,7 +1870,10 @@ impl Application for App {
-             .license_url("https://spdx.org/licenses/GPL-3.0-only")
+@@ -1845,10 +1871,7 @@ impl Application for App {
              .developers([("System76", "info@system76.com")])
              .links([
--                (fl!("repository"), "https://github.com/znraznra/lapin-terminal"),
-+                (
-+                    fl!("repository"),
-+                    "https://github.com/znraznra/lapin-terminal",
-+                ),
-                 (
-                     fl!("support"),
-                     "https://github.com/znraznra/lapin-terminal/issues",
-@@ -1885,6 +1914,7 @@ impl Application for App {
+                 (fl!("repository"), "https://github.com/znraznra/burrow"),
+-                (
+-                    fl!("support"),
+-                    "https://github.com/znraznra/burrow/issues",
+-                ),
++                (fl!("support"), "https://github.com/znraznra/burrow/issues"),
+             ]);
+ 
+         let key_binds = key_binds(&flags.shortcuts_config);
+@@ -1885,6 +1908,7 @@ impl Application for App {
              startup_options: flags.startup_options,
              term_config: flags.term_config,
              term_event_tx_opt: None,
@@ -2118,7 +2118,7 @@ index 3c1e69f..ebc3751 100644
              color_scheme_errors: Vec::new(),
              color_scheme_expanded: None,
              color_scheme_renaming: None,
-@@ -1912,6 +1942,11 @@ impl Application for App {
+@@ -1912,6 +1936,11 @@ impl Application for App {
  
      //TODO: currently the first escape unfocuses, and the second calls this function
      fn on_escape(&mut self) -> Task<Message> {
@@ -2130,7 +2130,7 @@ index 3c1e69f..ebc3751 100644
          if self.core.window.show_context {
              // Handle keyboard shortcut page escape
              if let ContextPage::KeyboardShortcuts = self.context_page {
-@@ -1951,6 +1986,11 @@ impl Application for App {
+@@ -1951,6 +1980,11 @@ impl Application for App {
  
      /// Handle application events here.
      fn update(&mut self, message: Self::Message) -> Task<Self::Message> {
@@ -2142,7 +2142,7 @@ index 3c1e69f..ebc3751 100644
          // Helper for updating config values efficiently
          macro_rules! config_set {
              ($name: ident, $value: expr) => {
-@@ -2799,6 +2839,8 @@ impl Application for App {
+@@ -2799,6 +2833,8 @@ impl Application for App {
              Message::ShowAdvancedFontSettings(show) => {
                  self.show_advanced_font_settings = show;
              }
@@ -2151,7 +2151,7 @@ index 3c1e69f..ebc3751 100644
              Message::SystemThemeChange => {
                  return self.update_config();
              }
-@@ -2993,7 +3035,7 @@ impl Application for App {
+@@ -2993,7 +3029,7 @@ impl Application for App {
                      }
                  }
              }
@@ -2160,7 +2160,7 @@ index 3c1e69f..ebc3751 100644
                  match event {
                      TermEvent::Bell => {
                          //TODO: audible or visible bell options?
-@@ -3358,8 +3400,12 @@ impl Application for App {
+@@ -3358,8 +3394,12 @@ impl Application for App {
              ..
          } = cosmic.spacing;
  
@@ -2174,7 +2174,7 @@ index 3c1e69f..ebc3751 100644
          let pane_corner_radius: iced::border::Radius = {
              let pad = f32::from(space_xxxs) / 2.0;
              cosmic
-@@ -3370,7 +3416,7 @@ impl Application for App {
+@@ -3370,7 +3410,7 @@ impl Application for App {
          let pane_grid = PaneGrid::new(&self.pane_model.panes, |pane, tab_model, _is_maximized| {
              let mut tab_column = widget::column::with_capacity(1);
  
@@ -2183,7 +2183,7 @@ index 3c1e69f..ebc3751 100644
                  tab_column = tab_column.push(
                      widget::container(
                          widget::tab_bar::horizontal(tab_model)
-@@ -3409,7 +3455,7 @@ impl Application for App {
+@@ -3409,7 +3449,7 @@ impl Application for App {
              if let Some(terminal) = tab_model.data::<Mutex<Terminal>>(entity) {
                  let mut terminal_box = terminal_box(terminal, &self.key_binds)
                      .id(terminal_id)
@@ -2192,7 +2192,7 @@ index 3c1e69f..ebc3751 100644
                      .on_context_menu(move |menu_state| Message::TabContextMenu(pane, menu_state))
                      .on_middle_click(move || Message::MiddleClick(pane, Some(entity_middle_click)))
                      .on_open_hyperlink(Some(Box::new(Message::LaunchUrl)))
-@@ -3420,9 +3466,14 @@ impl Application for App {
+@@ -3420,9 +3460,14 @@ impl Application for App {
                      } else {
                          self.config.opacity_ratio()
                      })
@@ -2209,7 +2209,7 @@ index 3c1e69f..ebc3751 100644
                      .pane_border_radius(show_pane_borders.then_some(pane_corner_radius))
                      .border(pane_border(cosmic, t.transparent, show_pane_borders));
  
-@@ -3538,6 +3589,11 @@ impl Application for App {
+@@ -3538,6 +3583,11 @@ impl Application for App {
          .on_drag(Message::PaneDragged);
  
          //TODO: apply window border radius xs at bottom of window
@@ -2221,7 +2221,7 @@ index 3c1e69f..ebc3751 100644
          if show_pane_borders {
              // Each pane draws its own border stroke. Painting a filled
              // container behind the grid instead would stack its alpha with the
-@@ -3548,6 +3604,14 @@ impl Application for App {
+@@ -3548,6 +3598,14 @@ impl Application for App {
          }
      }
  
@@ -2236,7 +2236,7 @@ index 3c1e69f..ebc3751 100644
      fn system_theme_update(
          &mut self,
          _keys: &[&'static str],
-@@ -3583,9 +3647,9 @@ impl Application for App {
+@@ -3583,9 +3641,9 @@ impl Application for App {
                          let (event_tx, mut event_rx) = mpsc::unbounded_channel();
                          output.send(Message::TermEventTx(event_tx)).await.unwrap();
  
@@ -2249,14 +2249,14 @@ index 3c1e69f..ebc3751 100644
                                  .unwrap();
                          }
 diff --git a/src/shortcuts.rs b/src/shortcuts.rs
-index 21e7e1b..f84bcf2 100644
+index 21e7e1b..7c3448a 100644
 --- a/src/shortcuts.rs
 +++ b/src/shortcuts.rs
 @@ -512,6 +512,14 @@ fn fallback_shortcuts() -> Shortcuts {
      // CTRL+Alt+L clears the scrollback.
      bind!([Ctrl, Alt], "L", ClearScrollback);
  
-+    // Lapin Terminal: the keys shown in the window menu
++    // Burrow: the keys shown in the window menu
 +    if crate::lapin::enabled() {
 +        bind!([Ctrl, Shift], "R", PaneSplitVertical);
 +        bind!([Ctrl, Shift], "D", PaneSplitHorizontal);
@@ -2268,14 +2268,14 @@ index 21e7e1b..f84bcf2 100644
  }
  
 diff --git a/src/terminal.rs b/src/terminal.rs
-index 55aec3b..6cab7be 100644
+index 55aec3b..639a46f 100644
 --- a/src/terminal.rs
 +++ b/src/terminal.rs
 @@ -94,17 +94,22 @@ impl From<Size> for WindowSize {
      }
  }
  
-+/// A terminal event, tagged with the window tab (Lapin Terminal; always 0 in stock mode),
++/// A terminal event, tagged with the window tab (Burrow; always 0 in stock mode),
 +/// the pane and the pane's tab entity it came from.
 +pub type TermEventMsg = (u32, pane_grid::Pane, segmented_button::Entity, Event);
 +
@@ -2327,7 +2327,7 @@ index 55aec3b..6cab7be 100644
              config,
              &size,
 diff --git a/src/terminal_box.rs b/src/terminal_box.rs
-index d3b743a..31f8595 100644
+index d3b743a..0ac2dae 100644
 --- a/src/terminal_box.rs
 +++ b/src/terminal_box.rs
 @@ -124,6 +124,7 @@ pub struct TerminalBox<'a, Message> {
@@ -2350,7 +2350,7 @@ index d3b743a..31f8595 100644
          self
      }
  
-+    /// Lapin Terminal: a 2px line across the top, marking the focused pane.
++    /// Burrow: a 2px line across the top, marking the focused pane.
 +    pub fn top_line(mut self, color: Option<Color>) -> Self {
 +        self.top_line = color;
 +        self
@@ -2381,14 +2381,14 @@ index d3b743a..31f8595 100644
  
          // Render cell backgrounds that do not match default
 diff --git a/src/terminal_theme.rs b/src/terminal_theme.rs
-index 659644f..f964303 100644
+index 659644f..290f05b 100644
 --- a/src/terminal_theme.rs
 +++ b/src/terminal_theme.rs
 @@ -252,6 +252,28 @@ pub fn terminal_themes() -> HashMap<(String, ColorSchemeKind), Colors> {
          (COSMIC_THEME_LIGHT.to_string(), ColorSchemeKind::Light),
          cosmic_light(),
      );
-+    // Lapin Terminal: the three Lapin schemes, built on the COSMIC ones
++    // Burrow: the three Lapin schemes, built on the COSMIC ones
 +    if crate::lapin::enabled() {
 +        for scheme in crate::lapin::SCHEMES {
 +            let mut colors = match scheme.kind {

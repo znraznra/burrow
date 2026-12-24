@@ -1,9 +1,10 @@
-# Lapin Terminal: rules for anyone (or any Claude session) working in this repo
+# Burrow: rules for anyone (or any Claude session) working in this repo
 
 Terminal is [Lapin UX](https://github.com/znraznra/lapin-ux)'s optional terminal,
 based on COSMIC Terminal (`pop-os/cosmic-term`) and carried as a patch set.
-It moved from an Alacritty base to COSMIC Terminal on 7 December 2026. It started as issue
-`znraznra/lapin-ux#225`. How it works is in `docs/TECHNICAL.md`.
+It moved from an Alacritty base to COSMIC Terminal on 7 December 2026, and was renamed from
+Lapin Terminal to Burrow on 13 December 2026. It started as issue `znraznra/lapin-ux#225`.
+The move to iced is planned in `docs/ICED-PORT-PLAN.md`. How it works is in `docs/TECHNICAL.md`.
 
 ## Wording
 
@@ -32,8 +33,8 @@ is not pitched as a copy of any other operating system.
   Terminal behaves like stock COSMIC Terminal under its own names.
 - Own names everywhere, so nothing collides with a user's `cosmic-terminal`
   or `alacritty` package:
-  package and program `lapin-ux-terminal`, app ID `dev.lapinux.Terminal`, title
-  "Terminal". Change them only together with a change in Lapin UX.
+  project name and title Burrow, package and program `lapin-ux-terminal`, app ID
+  `dev.lapinux.Terminal`. Change them only together with a change in Lapin UX.
 - No network access of its own.
 - Credit COSMIC Terminal (System76, GPL-3.0) and Alacritty's terminal library.
   Keep `CREDITS.md` and the licence files in the package.

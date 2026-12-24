@@ -1,10 +1,10 @@
 # Security Policy
 
-Lapin Terminal runs the shell and programs you choose, and reads and writes the clipboard. Security problems matter here too. Thank you for helping keep it safe.
+Burrow runs the shell and programs you choose, and reads and writes the clipboard. Security problems matter here too. Thank you for helping keep it safe.
 
 ## Supported versions
 
-Lapin Terminal is still a preview, and only the latest code is supported.
+Burrow is still a preview, and only the latest code is supported.
 
 | Version | Supported |
 |---|---|
@@ -31,7 +31,7 @@ A partial report is fine. Send what you have, and add to it later.
 
 ## What to expect
 
-Lapin Terminal is maintained by volunteers, so these are goals, not guarantees:
+Burrow is maintained by volunteers, so these are goals, not guarantees:
 
 - A first reply within **7 days**.
 - A status update within **14 days**, saying whether it is confirmed and how serious we think it is.
@@ -56,7 +56,7 @@ These parts handle data from outside the terminal, so reports about them are esp
 - Problems in software Terminal is built on, such as COSMIC Terminal itself, libcosmic, Alacritty's terminal library, their Rust crates, or your shell. Please report those to their own projects. If Terminal makes the problem worse, tell us as well.
 - Things that need you to already have full administrator (root) access.
 - Missing "hardening" with no way to exploit it.
-- Everyday bugs, crashes and look problems that aren't a security risk. Please use the normal [issue tracker](https://github.com/znraznra/lapin-terminal/issues) for those.
+- Everyday bugs, crashes and look problems that aren't a security risk. Please use the normal [issue tracker](https://github.com/znraznra/burrow/issues) for those.
 
 ## Acting in good faith
 

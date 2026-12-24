@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/assets/lapin-terminal-icon.svg" alt="Lapin Terminal icon: a white chevron prompt on a blue tile" width="120">
+  <img src="docs/assets/burrow-icon.svg" alt="Burrow icon: a white chevron prompt on a blue tile" width="120">
 </p>
 
-<h1 align="center">Lapin Terminal</h1>
+<h1 align="center">Burrow</h1>
 
 <p align="center"><b>A terminal that opens and works, for the Lapin UX desktop.</b></p>
 
@@ -11,7 +11,7 @@
   <img alt="Status: preview" src="https://img.shields.io/badge/status-preview-orange">
   <img alt="Built with Rust" src="https://img.shields.io/badge/built%20with-Rust-b7410e">
   <img alt="Platform: Arch Linux" src="https://img.shields.io/badge/platform-Arch%20Linux-1793d1">
-  <a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit: number of reviews" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fznraznra%2Flapin-terminal%2Fbadges%2Fcoderabbit.json"></a>
+  <a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit: number of reviews" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fznraznra%2Fburrow%2Fbadges%2Fcoderabbit.json"></a>
 </p>
 
 <p align="center">
@@ -22,7 +22,9 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-Lapin Terminal is the optional terminal for [Lapin UX](https://github.com/znraznra/lapin-ux). It is [COSMIC Terminal](https://github.com/pop-os/cosmic-term) with its own names, its own settings folder and the Lapin look. Lapin UX does not install it. You add it when you want it.
+Burrow is the optional terminal for [Lapin UX](https://github.com/znraznra/lapin-ux). It is [COSMIC Terminal](https://github.com/pop-os/cosmic-term) with its own names, its own settings folder and the Lapin look. Lapin UX does not install it. You add it when you want it.
+
+The name is for where a terminal takes you: down to the core of the system. Until 13 December 2026 it was called Lapin Terminal. The package, command and settings folder keep their names for now; they change once, when Burrow moves to iced ([plan](docs/ICED-PORT-PLAN.md)).
 
 ## Features
 
@@ -39,8 +41,8 @@ Lapin Terminal is the optional terminal for [Lapin UX](https://github.com/znrazn
 You need Arch Linux or an Arch-based system.
 
 ```bash
-git clone https://github.com/znraznra/lapin-terminal
-cd lapin-terminal/packaging/arch
+git clone https://github.com/znraznra/burrow
+cd burrow/packaging/arch
 makepkg -sfi
 ```
 
@@ -70,6 +72,6 @@ Testing on your own computer is as useful as a code change. See [CONTRIBUTING.md
 
 ## Licence and credits
 
-Lapin Terminal is GPL-3.0-only, see [LICENSE](LICENSE). That covers the project's own files (but not the licence text itself, which is the FSF's), the patches in `packaging/lapin-ux-terminal/` and the built program, and matches COSMIC Terminal, which is GPL-3.0-only too. Alacritty's terminal library, which COSMIC Terminal uses, is Apache-2.0 or MIT. Third-party credits are in [CREDITS.md](CREDITS.md).
+Burrow is GPL-3.0-only, see [LICENSE](LICENSE). That covers the project's own files (but not the licence text itself, which is the FSF's), the patches in `packaging/lapin-ux-terminal/` and the built program, and matches COSMIC Terminal, which is GPL-3.0-only too. Alacritty's terminal library, which COSMIC Terminal uses, is Apache-2.0 or MIT. Third-party credits are in [CREDITS.md](CREDITS.md).
 
-Lapin Terminal is an independent project. It is not affiliated with or endorsed by Microsoft, System76 or the Alacritty project, and it ships no Microsoft logos, artwork or proprietary fonts.
+Burrow is an independent project. It is not affiliated with or endorsed by Microsoft, System76 or the Alacritty project, and it ships no Microsoft logos, artwork or proprietary fonts.
