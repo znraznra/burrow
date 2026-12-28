@@ -33,11 +33,11 @@ The `-f` matters after a `git pull`: the version number stays the same, and `mak
 
 ## What still needs a real display
 
-- **Opening**: from the menu, next to COSMIC Terminal. The window is called Burrow, the menu and the dock show the `>_` icon, and COSMIC Terminal's own settings are untouched.
+- **Opening**: from the menu, next to COSMIC Terminal. The window is called Burrow, the menu and the dock show the rabbit icon, and COSMIC Terminal's own settings are untouched.
 - **Title bar**: the icon and "Burrow" sit on the left; minimise, maximise and close work; dragging the bar moves the window and double-clicking it maximises.
 - **Tabs**: + opens a tab, a tab's close button closes it, clicking a tab switches to it, and closing the last tab closes the window. A program exiting in a background tab closes that tab only.
 - **Menu**: New tab, New window, Settings and About each open what they say. A click outside closes the menu.
-- **Settings and About**: every control changes what it says and is kept after a restart. The About window shows the `>_` icon, the version and the credits.
+- **Settings and About**: every control changes what it says and is kept after a restart. The title bar and the About window show the rabbit icon, the version and the credits.
 - **Safer paste**: copy two or more lines and paste them. The sheet shows the line count and the first lines. Check Paste, Enter, Cancel, Esc and a click outside. Repeat with middle-click (primary selection) and by dragging text onto the window. One line pastes without a sheet.
 - **Theme**: switch the desktop between light and dark; Terminal follows.
 - **Outside a Lapin session**, in COSMIC's own session: Terminal looks and behaves like stock COSMIC Terminal, pastes without a sheet, and is still called Burrow.

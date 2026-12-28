@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/burrow-icon.svg" alt="Burrow icon: a white chevron prompt on a blue tile" width="120">
+  <img src="docs/assets/burrow-icon.svg" alt="Burrow icon: a white rabbit leaping over a cursor on a blue tile" width="120">
 </p>
 
 <h1 align="center">Burrow</h1>
@@ -24,7 +24,7 @@
 
 Burrow is the optional terminal for [Lapin UX](https://github.com/znraznra/lapin-ux). It is [COSMIC Terminal](https://github.com/pop-os/cosmic-term) with its own names, its own settings folder and the Lapin look. Lapin UX does not install it. You add it when you want it.
 
-The name is for where a terminal takes you: down to the core of the system. Until 13 December 2026 it was called Lapin Terminal. The package, command and settings folder keep their names for now; they change once, when Burrow moves to iced ([plan](docs/ICED-PORT-PLAN.md)).
+The name is for where a terminal takes you: down to the core of the system. Until 13 December 2026 it was called Lapin Terminal. The package, command and settings folder keep their names for now; they change once, when Burrow moves to iced ([plan](docs/ICED-PORT-PLAN.md)). The icon is a rabbit leaping over the cursor, on its way down the burrow.
 
 ## Features
 
@@ -64,6 +64,8 @@ Your settings stay in `~/.config/cosmic/dev.lapinux.Terminal`. Remove that folde
 | [Terminal](docs/technical/terminal.md) | Names, the Lapin session check, rebuilding the patched tree |
 | [Architecture](docs/ARCHITECTURE.md) | How the pinned source and the patches fit together |
 | [Roadmap](docs/ROADMAP.md) | What comes next, and what is not planned |
+| [Iced port plan](docs/ICED-PORT-PLAN.md) | The planned move off libcosmic, so Burrow runs on any Linux distribution |
+| [Work log](docs/WORKLOG.md) | The days Burrow was worked on |
 | [Testing](TESTING.md) | What to check, and what needs a real display |
 
 ## Get involved

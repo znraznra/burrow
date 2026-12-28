@@ -12,7 +12,7 @@ terminal.
  1 file changed, 15 insertions(+), 5 deletions(-)
 
 diff --git a/src/lapin.rs b/src/lapin.rs
-index 3dbffc3..f0a86b3 100644
+index 27e92c3..7c075fa 100644
 --- a/src/lapin.rs
 +++ b/src/lapin.rs
 @@ -391,13 +391,23 @@ impl App {

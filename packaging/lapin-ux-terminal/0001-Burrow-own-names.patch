@@ -22,10 +22,10 @@ type. Replace the icon with Burrow's own.
  .../32x32/apps/com.system76.CosmicTerm.svg    | 18 --------
  .../48x48/apps/com.system76.CosmicTerm.svg    | 18 --------
  .../64x64/apps/com.system76.CosmicTerm.svg    | 18 --------
- .../scalable/apps/dev.lapinux.Terminal.svg    |  5 +++
+ .../scalable/apps/dev.lapinux.Terminal.svg    | 10 +++++
  src/main.rs                                   | 26 ++++++------
  src/password_manager.rs                       | 10 ++---
- 17 files changed, 87 insertions(+), 217 deletions(-)
+ 17 files changed, 92 insertions(+), 217 deletions(-)
  delete mode 100644 res/com.system76.CosmicTerm.desktop
  delete mode 100644 res/com.system76.CosmicTerm.metainfo.xml
  create mode 100644 res/dev.lapinux.Terminal.desktop
@@ -406,14 +406,19 @@ index 9ed572a..0000000
 -</svg>
 diff --git a/res/icons/hicolor/scalable/apps/dev.lapinux.Terminal.svg b/res/icons/hicolor/scalable/apps/dev.lapinux.Terminal.svg
 new file mode 100644
-index 0000000..010e725
+index 0000000..765a6f9
 --- /dev/null
 +++ b/res/icons/hicolor/scalable/apps/dev.lapinux.Terminal.svg
-@@ -0,0 +1,5 @@
-+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#1a6fc4"/>
-+  <path d="M34 44 L56 64 L34 84" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-+  <path d="M62 86 H94" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+@@ -0,0 +1,10 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
++  <title>Burrow</title>
++  <rect x="44" y="44" width="424" height="424" rx="96" fill="#1a6fc4"/>
++  <g fill="#fff">
++    <path d="M251 158 C253.7 155.7 260.8 151.8 269 153 C277.2 154.2 290.5 160.3 300 165 C309.5 169.7 323 176.5 326 181 C329 185.5 323 190.8 318 192 C313 193.2 304.2 190 296 188 C287.8 186 276.2 183.5 269 180 C261.8 176.5 256 170.7 253 167 C250 163.3 248.3 160.3 251 158 Z"/>
++    <path d="M273 145 C272.8 143.5 273.8 141.7 279 143 C284.2 144.3 295.8 149 304 153 C312.2 157 322 162.3 328 167 C334 171.7 339.7 178.8 340 181 C340.3 183.2 335.8 183 330 180 C324.2 177 313.3 167.7 305 163 C296.7 158.3 285.3 155 280 152 C274.7 149 273.2 146.5 273 145 Z"/>
++    <path d="M158 207 C160.8 206.7 167.5 211.7 171 214 C174.5 216.3 175.8 222 179 221 C182.2 220 186 211.2 190 208 C194 204.8 196.5 203 203 202 C209.5 201 220.2 201.2 229 202 C237.8 202.8 247 205.3 256 207 C265 208.7 274.7 211.8 283 212 C291.3 212.2 300.2 210.5 306 208 C311.8 205.5 314.7 200.7 318 197 C321.3 193.3 323 188.8 326 186 C329 183.2 330.5 181 336 180 C341.5 179 351.8 177.2 359 180 C366.2 182.8 374.5 191.7 379 197 C383.5 202.3 386.3 207 386 212 C385.7 217 381.5 224.3 377 227 C372.5 229.7 363.2 226.2 359 228 C354.8 229.8 354 233.3 352 238 C350 242.7 345.7 252.3 347 256 C348.3 259.7 354 258.2 360 260 C366 261.8 376.7 264 383 267 C389.3 270 395.5 274.7 398 278 C400.5 281.3 399.5 285.3 398 287 C396.5 288.7 393.8 289.5 389 288 C384.2 286.5 378.8 279.8 369 278 C359.2 276.2 338.5 277.7 330 277 C321.5 276.3 323.7 273.8 318 274 C312.3 274.2 305.2 278.3 296 278 C286.8 277.7 272.5 273.3 263 272 C253.5 270.7 244.7 269.2 239 270 C233.3 270.8 232.8 273.2 229 277 C225.2 280.8 221.5 288.8 216 293 C210.5 297.2 203.2 299.7 196 302 C188.8 304.3 179.7 304.5 173 307 C166.3 309.5 161.7 312 156 317 C150.3 322 144 331.3 139 337 C134 342.7 130.2 348.2 126 351 C121.8 353.8 116.5 355.2 114 354 C111.5 352.8 109 348 111 344 C113 340 121.8 335.2 126 330 C130.2 324.8 132.7 319.3 136 313 C139.3 306.7 141.5 296.7 146 292 C150.5 287.3 159.2 288.3 163 285 C166.8 281.7 168 278.2 169 272 C170 265.8 168.5 253.7 169 248 C169.5 242.3 174.2 241 172 238 C169.8 235 159 233.7 156 230 C153 226.3 153.7 219.8 154 216 C154.3 212.2 155.2 207.3 158 207 Z"/>
++    <rect x="222" y="322" width="162" height="38" rx="19"/>
++  </g>
 +</svg>
 diff --git a/src/main.rs b/src/main.rs
 index 35a83d3..7b3f92e 100644
