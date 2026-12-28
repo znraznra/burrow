@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 #
-# CodeRabbit settings for Lapin Terminal. The rules it checks are the ones
+# CodeRabbit settings for Burrow. The rules it checks are the ones
 # in CLAUDE.md, so keep the two in step.
 
 language: en-US

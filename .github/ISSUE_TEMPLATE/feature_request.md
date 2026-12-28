@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Something Lapin Terminal should do, or do differently
+about: Something Burrow should do, or do differently
 labels: enhancement
 ---
 

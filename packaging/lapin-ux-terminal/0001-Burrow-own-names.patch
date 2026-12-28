@@ -1,12 +1,12 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Znra <arnz.lee16@gmail.com>
 Date: Mon, 7 Dec 2026 20:32:04 +0800
-Subject: [PATCH 1/4] Lapin Terminal: own names
+Subject: [PATCH 1/4] Burrow: own names
 
 Install as lapin-ux-terminal with app ID dev.lapinux.Terminal and the
-title "Terminal", so it sits next to any cosmic-term without sharing its
+title "Burrow", so it sits next to any cosmic-term without sharing its
 binary, desktop file, icon, config folder, keyring entries or tab-drag
-type. Replace the icon with Lapin Terminal's own.
+type. Replace the icon with Burrow's own.
 ---
  Cargo.toml                                    |  5 +++
  build.rs                                      | 28 ++++---------
@@ -40,14 +40,14 @@ type. Replace the icon with Lapin Terminal's own.
  create mode 100644 res/icons/hicolor/scalable/apps/dev.lapinux.Terminal.svg
 
 diff --git a/Cargo.toml b/Cargo.toml
-index 36f64ae..c2d4b96 100644
+index 36f64ae..aef83c6 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -6,6 +6,11 @@ edition = "2024"
  license = "GPL-3.0-only"
  rust-version = "1.93"
  
-+# Lapin Terminal installs under its own name, next to any cosmic-term.
++# Burrow installs under its own name, next to any cosmic-term.
 +[[bin]]
 +name = "lapin-ux-terminal"
 +path = "src/main.rs"
@@ -56,7 +56,7 @@ index 36f64ae..c2d4b96 100644
  alacritty_terminal = "0.25.1"
  hex_color = { version = "3", features = ["serde"] }
 diff --git a/build.rs b/build.rs
-index fc799c2..5634e68 100644
+index fc799c2..a939764 100644
 --- a/build.rs
 +++ b/build.rs
 @@ -1,24 +1,14 @@
@@ -64,7 +64,7 @@ index fc799c2..5634e68 100644
 -use xdgen::{App, Context, FluentString};
 +use std::{fs, path::PathBuf};
  
-+// Lapin Terminal ships fixed desktop and metainfo files under its own app ID,
++// Burrow ships fixed desktop and metainfo files under its own app ID,
 +// so nothing it installs carries the COSMIC Terminal name or ID.
  fn main() {
 -    let id = "com.system76.CosmicTerm";
@@ -180,13 +180,13 @@ index dcc3635..0000000
 -</component>
 diff --git a/res/dev.lapinux.Terminal.desktop b/res/dev.lapinux.Terminal.desktop
 new file mode 100644
-index 0000000..84e5c70
+index 0000000..b4bb4e0
 --- /dev/null
 +++ b/res/dev.lapinux.Terminal.desktop
 @@ -0,0 +1,17 @@
 +[Desktop Entry]
 +Type=Application
-+Name=Terminal
++Name=Burrow
 +GenericName=Terminal
 +Comment=Run commands in a window
 +Exec=lapin-ux-terminal
@@ -203,7 +203,7 @@ index 0000000..84e5c70
 +Exec=lapin-ux-terminal
 diff --git a/res/dev.lapinux.Terminal.metainfo.xml b/res/dev.lapinux.Terminal.metainfo.xml
 new file mode 100644
-index 0000000..4dad68e
+index 0000000..6d4c256
 --- /dev/null
 +++ b/res/dev.lapinux.Terminal.metainfo.xml
 @@ -0,0 +1,29 @@
@@ -215,9 +215,9 @@ index 0000000..4dad68e
 +  <developer id="dev.lapinux">
 +    <name>Lapin UX</name>
 +  </developer>
-+  <url type="homepage">https://github.com/znraznra/lapin-terminal</url>
-+  <url type="bugtracker">https://github.com/znraznra/lapin-terminal/issues</url>
-+  <name>Terminal</name>
++  <url type="homepage">https://github.com/znraznra/burrow</url>
++  <url type="bugtracker">https://github.com/znraznra/burrow/issues</url>
++  <name>Burrow</name>
 +  <summary>Run commands in a window</summary>
 +  <description>
 +    <p>Lapin UX's terminal, with tabs, split panes and simple settings. Based on
@@ -416,7 +416,7 @@ index 0000000..010e725
 +  <path d="M62 86 H94" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
 +</svg>
 diff --git a/src/main.rs b/src/main.rs
-index 35a83d3..3c1e69f 100644
+index 35a83d3..7b3f92e 100644
 --- a/src/main.rs
 +++ b/src/main.rs
 @@ -108,7 +108,7 @@ fn main() -> Result<(), Box<dyn Error>> {
@@ -434,11 +434,11 @@ index 35a83d3..3c1e69f 100644
      println!(
 -        r#"COSMIC Terminal
 -Designed for the COSMIC™ desktop environment, cosmic-term is a libcosmic-based terminal emulator.
-+        r#"Terminal (lapin-ux-terminal)
++        r#"Burrow (lapin-ux-terminal)
 +Lapin UX's terminal, based on cosmic-term, a libcosmic-based terminal emulator.
  
 -Project home page: https://github.com/pop-os/cosmic-term
-+Project home page: https://github.com/znraznra/lapin-terminal
++Project home page: https://github.com/znraznra/burrow
  Options:
    --help                          Show this message
 -  --version                       Show the version of cosmic-term
@@ -451,10 +451,10 @@ index 35a83d3..3c1e69f 100644
                  Some(tab_title) => (
                      tab_title.to_string(),
 -                    format!("{tab_title} — {}", fl!("cosmic-terminal")),
-+                    format!("{tab_title} — {}", String::from("Terminal")),
++                    format!("{tab_title} — {}", String::from("Burrow")),
                  ),
 -                None => (String::new(), fl!("cosmic-terminal")),
-+                None => (String::new(), String::from("Terminal")),
++                None => (String::new(), String::from("Burrow")),
              };
              self.set_header_title(header_title);
              Task::batch([
@@ -463,7 +463,7 @@ index 35a83d3..3c1e69f 100644
              Task::batch([
                  if let Some(window_id) = self.core.main_window_id() {
 -                    self.set_window_title(fl!("cosmic-terminal"), window_id)
-+                    self.set_window_title(String::from("Terminal"), window_id)
++                    self.set_window_title(String::from("Burrow"), window_id)
                  } else {
                      Task::none()
                  },
@@ -481,7 +481,7 @@ index 35a83d3..3c1e69f 100644
  
          let about = About::default()
 -            .name(fl!("cosmic-terminal"))
-+            .name(String::from("Terminal"))
++            .name(String::from("Burrow"))
              .icon(widget::icon::from_name(Self::APP_ID))
              .version(env!("CARGO_PKG_VERSION"))
              .author("System76")
@@ -490,11 +490,11 @@ index 35a83d3..3c1e69f 100644
              .developers([("System76", "info@system76.com")])
              .links([
 -                (fl!("repository"), "https://github.com/pop-os/cosmic-term"),
-+                (fl!("repository"), "https://github.com/znraznra/lapin-terminal"),
++                (fl!("repository"), "https://github.com/znraznra/burrow"),
                  (
                      fl!("support"),
 -                    "https://github.com/pop-os/cosmic-term/issues",
-+                    "https://github.com/znraznra/lapin-terminal/issues",
++                    "https://github.com/znraznra/burrow/issues",
                  ),
              ]);
  
@@ -508,7 +508,7 @@ index 35a83d3..3c1e69f 100644
                              .tab_drag_threshold(25.)
                              .button_height(32)
 diff --git a/src/password_manager.rs b/src/password_manager.rs
-index a52bd53..456a28d 100644
+index a52bd53..55d6e2b 100644
 --- a/src/password_manager.rs
 +++ b/src/password_manager.rs
 @@ -430,7 +430,7 @@ mod store {
@@ -529,7 +529,7 @@ index a52bd53..456a28d 100644
          attributes.insert("identifier", &identifier);
  
 -        let label = format!("CosmicTerm - {}", identifier);
-+        let label = format!("Terminal - {}", identifier);
++        let label = format!("Burrow - {}", identifier);
  
          collection
              .create_item(&label, attributes, password.as_bytes(), true, "text/plain")

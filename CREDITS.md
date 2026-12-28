@@ -1,6 +1,6 @@
 # Credits
 
-Lapin Terminal is based on [COSMIC Terminal](https://github.com/pop-os/cosmic-term)
+Burrow is based on [COSMIC Terminal](https://github.com/pop-os/cosmic-term)
 by System76, carried as a patch set. COSMIC Terminal is GPL-3.0-only, so the
 patches in `packaging/lapin-ux-terminal/` and the built program are GPL-3.0-only.
 COSMIC Terminal's Rust crates keep their own licences. The other files in this
@@ -14,7 +14,7 @@ repository are GPL-3.0-only as well.
 | Other Rust crates used by COSMIC Terminal | Text shaping, fonts, GPU drawing, Wayland | Various, mostly MIT and Apache-2.0 | downloaded by `cargo` at the versions in `Cargo.lock` | [crates.io](https://crates.io), or the Git repository named in each crate's `source` entry in COSMIC Terminal's [`Cargo.lock`](https://github.com/pop-os/cosmic-term/blob/699ac42384b917029082d45a01a9261a4ba75c45/Cargo.lock) (for example `cosmic-files` and libcosmic) |
 | Lapin UX | The desktop this terminal is made for; it does not install Terminal | GPL-3.0-only | not part of this package | [znraznra/lapin-ux](https://github.com/znraznra/lapin-ux) |
 
-Lapin Terminal was first built on Alacritty v0.17.0 itself, from 30 November to
+Burrow, then called Lapin Terminal, was first built on Alacritty v0.17.0 itself, from 30 November to
 7 December 2026.
 
 ## Trademarks

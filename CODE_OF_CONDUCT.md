@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Lapin Terminal is for people who just want a terminal that opens and works, and the community around it should feel the same way: easy to join, nothing to decode. This page says how we treat each other in the project's spaces.
+Burrow is for people who just want a terminal that opens and works, and the community around it should feel the same way: easy to join, nothing to decode. This page says how we treat each other in the project's spaces.
 
 ## Our pledge
 
@@ -29,7 +29,7 @@ Everyone who takes part (testers, bug reporters, contributors, people asking a f
 
 ## Where this applies
 
-Everywhere the project is represented: the repository, issues, pull requests and discussions, and any other space run for Lapin Terminal, and public spaces when someone is clearly speaking for the project.
+Everywhere the project is represented: the repository, issues, pull requests and discussions, and any other space run for Burrow, and public spaces when someone is clearly speaking for the project.
 
 ## Reporting a problem
 

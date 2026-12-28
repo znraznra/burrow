@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Znra <arnz.lee16@gmail.com>
 Date: Mon, 7 Dec 2026 21:50:25 +0800
-Subject: [PATCH 3/4] Lapin Terminal: confirm pasting text with a line break
+Subject: [PATCH 3/4] Burrow: confirm pasting text with a line break
 
 In a Lapin session, a paste that contains a line break (from the
 shortcut, the middle click or drag and drop) opens a sheet that shows
@@ -9,7 +9,7 @@ the first lines and waits. Enter or Paste sends it to the tab and pane
 it was made in; Esc, Cancel or a click outside drops it. Outside the
 Lapin session, paste behaves as before.
 
-Ported from the Alacritty patch set (lapin-terminal PR #1).
+Ported from the Alacritty patch set (burrow PR #1).
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
@@ -17,7 +17,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 215 insertions(+), 2 deletions(-)
 
 diff --git a/src/lapin.rs b/src/lapin.rs
-index e42baac..f7e5a9a 100644
+index 7f2161a..3dbffc3 100644
 --- a/src/lapin.rs
 +++ b/src/lapin.rs
 @@ -7,6 +7,7 @@

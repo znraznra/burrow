@@ -1,6 +1,6 @@
 name: Terminal upstream watch
 
-# Checks that Lapin Terminal's patches still apply to the newest COSMIC Terminal release tag.
+# Checks that Burrow's patches still apply to the newest COSMIC Terminal release tag.
 # Reports only: it opens an issue when they do not, and never pushes or changes the repository.
 on:
   schedule:

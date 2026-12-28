@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in Lapin Terminal doesn't work or looks wrong
+about: Something in Burrow doesn't work or looks wrong
 labels: bug
 ---
 
