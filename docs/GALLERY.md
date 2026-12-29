@@ -48,7 +48,7 @@ The Settings window after you pick the Paper colour scheme. This turns off the o
 
 ## How the images were made
 
-A script makes all of these images without a display. Build the package with `makepkg -f` in `packaging/arch`. Then run the script on the binary that you built:
+A script makes all of these images without a display. It needs a binary that you built. [TESTING.md](../TESTING.md#stage-b-headless-images) shows how to build it and which path to use. From the root of the checkout, run:
 
 ```bash
 tools/screenshots/capture.sh packaging/arch/pkg/lapin-ux-terminal/usr/bin/lapin-ux-terminal docs/assets/screenshots

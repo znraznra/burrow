@@ -29,15 +29,18 @@ A passed test shows that the logic is correct. It does not show that the window 
 Stage B needs no real display. It makes images of the window. Use it to see what Burrow draws.
 
 1. Go back to the Burrow checkout. Stage A leaves you in `~/src/cosmic-term`.
-2. Build the package. This installs nothing.
+2. Build the package. This installs Burrow itself nowhere.
 3. Run the script on the binary that you just built.
 
 ```sh
-cd /path/to/burrow/packaging/arch
-makepkg -f
-cd ../..
-tools/screenshots/capture.sh packaging/arch/pkg/lapin-ux-terminal/usr/bin/lapin-ux-terminal /tmp/burrow-images
+cd /path/to/burrow/packaging/arch && makepkg -sf && cd ../.. && \
+  tools/screenshots/capture.sh packaging/arch/pkg/lapin-ux-terminal/usr/bin/lapin-ux-terminal /tmp/burrow-images
 ```
+
+Each step runs only if the step before it passes. In this way, the script cannot use an old binary after a failed build.
+
+- `-s` makes `makepkg` install missing build dependencies with `pacman`. This asks for your password. If you installed Rust outside the package manager, `makepkg` can still ask for the `cargo` package. Install the missing dependencies first, or let `-s` install them.
+- If you set `BUILDDIR` in `makepkg.conf`, the binary is not in `packaging/arch/pkg`. Use `$BUILDDIR/lapin-ux-terminal/pkg/lapin-ux-terminal/usr/bin/lapin-ux-terminal` in the command.
 
 Do not use `/usr/bin/lapin-ux-terminal` here. An installed build can be older than your change.
 
