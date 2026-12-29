@@ -29,7 +29,7 @@ A passed test shows that the logic is correct. It does not show that the window 
 Stage B needs no real display. It makes images of the window. Use it to see what Burrow draws.
 
 1. Go back to the Burrow checkout. Stage A leaves you in `~/src/cosmic-term`.
-2. Build the package. This installs Burrow itself nowhere.
+2. Build the package. This does not install Burrow.
 3. Run the script on the binary that you just built.
 
 ```sh
