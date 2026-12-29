@@ -28,9 +28,18 @@ A passed test shows that the logic is correct. It does not show that the window 
 
 Stage B needs no real display. It makes images of the window. Use it to see what Burrow draws.
 
+1. Go back to the Burrow checkout. Stage A leaves you in `~/src/cosmic-term`.
+2. Build the package. This installs nothing.
+3. Run the script on the binary that you just built.
+
 ```sh
-tools/screenshots/capture.sh /usr/bin/lapin-ux-terminal /tmp/burrow-images
+cd /path/to/burrow/packaging/arch
+makepkg -f
+cd ../..
+tools/screenshots/capture.sh packaging/arch/pkg/lapin-ux-terminal/usr/bin/lapin-ux-terminal /tmp/burrow-images
 ```
+
+Do not use `/usr/bin/lapin-ux-terminal` here. An installed build can be older than your change.
 
 The script needs `gnome-shell`, `dbus-daemon`, `gdbus` and ImageMagick. [docs/GALLERY.md](docs/GALLERY.md) describes the method and its limits.
 

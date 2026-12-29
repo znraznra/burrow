@@ -48,10 +48,10 @@ The Settings window after you pick the Paper colour scheme. This turns off the o
 
 ## How the images were made
 
-A script makes all of these images without a display. You can run it again:
+A script makes all of these images without a display. Build the package with `makepkg -f` in `packaging/arch`. Then run the script on the binary that you built:
 
 ```bash
-tools/screenshots/capture.sh /usr/bin/lapin-ux-terminal docs/assets/screenshots
+tools/screenshots/capture.sh packaging/arch/pkg/lapin-ux-terminal/usr/bin/lapin-ux-terminal docs/assets/screenshots
 ```
 
 The script does these steps:

@@ -11,10 +11,11 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
-APP=${1:-$(command -v lapin-ux-terminal)}
+APP=${1:-$(command -v lapin-ux-terminal || true)}
+[ -x "$APP" ] || { echo "Give the path of the lapin-ux-terminal binary as the first argument." >&2; exit 1; }
 OUT=${2:-$here/../../docs/assets/screenshots}
 WORK=$(mktemp -d)
-DISPLAY_NAME=burrow-shot
+DISPLAY_NAME=burrow-shot-$$   # one name for each run, so two runs never share a socket
 DBUS_PID=
 SHELL_PID=
 
@@ -27,14 +28,20 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# Stops only the processes that belong to this run (they carry our Wayland display name).
-pkill_mine() {
+# Lists the processes of this run. They carry our Wayland display name.
+mine() {
     local p
     for p in $(pgrep -x "$1" || true); do
         if grep -qaxF "WAYLAND_DISPLAY=$DISPLAY_NAME" < <(tr '\0' '\n' <"/proc/$p/environ" 2>/dev/null); then
-            kill "$p" 2>/dev/null || true
+            echo "$p"
         fi
     done
+}
+
+# Stops only the processes of this run.
+pkill_mine() {
+    local p
+    for p in $(mine "$1"); do kill "$p" 2>/dev/null || true; done
     sleep 1
 }
 
@@ -92,7 +99,18 @@ launch() {
     HOME=$HOME_DEMO WAYLAND_DISPLAY=$DISPLAY_NAME LAPIN_UX_TERMINAL=1 ICED_BACKEND=tiny-skia \
         "$APP" >"$WORK/app.log" 2>&1 &
 }
-fresh() { pkill_mine lapin-ux-termin; launch; sleep 5; click 800 500; }
+fresh() {
+    pkill_mine lapin-ux-termin
+    launch
+    sleep 5
+    # Burrow forks into the background, so look for the process, not for the PID of the launcher.
+    if [ -z "$(mine lapin-ux-termin)" ]; then
+        echo "Burrow did not start. Its output:" >&2
+        cat "$WORK/app.log" >&2
+        exit 1
+    fi
+    click 800 500
+}
 # The window is 1022 x 766 pixels, centred at 289,133 on the 1600 x 1000 monitor.
 snap() {
     call Take "$WORK/raw.png"; sleep 1
