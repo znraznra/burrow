@@ -2,11 +2,11 @@
 
 [Back to the README](../README.md) · [Roadmap](ROADMAP.md)
 
-The days Terminal was worked on, taken from the commit history of `main`. Burrow began, as Lapin Terminal, as Lapin UX issue znraznra/lapin-ux#225 and moved to this repository before it was merged there.
+This page lists the days when work on Burrow happened. The list comes from the commit history of `main`. Burrow started as Lapin Terminal, in Lapin UX issue znraznra/lapin-ux#225. It moved to this repository before the work was merged there.
 
 | Day | What moved | Phase |
 |---|---|---|
-| Mon 30 Nov 2026 | Alacritty v0.17.0 as a patch set: own names, config folder, socket and log, session gate, Arch package with its own dependencies. Weekly check that the patches still apply to Alacritty's latest release. | Build |
-| Mon 7 Dec 2026 | Moved to its own repository, with the Lapin UX layout: README, contributing and security guides, templates, technical reference. | Docs |
-| Mon 7 Dec 2026 | Rebased on COSMIC Terminal epoch-1.11.0: own names, the Lapin look from the prototype (title bar, tabs, menu, Settings, About) and a sheet that asks before pasting text with a line break. Weekly check now follows COSMIC Terminal's tags. | Build |
-| Thu 24 Dec 2026 | Renamed Burrow: project, repository `znraznra/burrow` and window title. The package, command and settings keep their names until the move to iced, planned in ICED-PORT-PLAN.md. | Docs |
+| Mon 30 Nov 2026 | Alacritty v0.17.0 as a patch set. It had its own names, configuration folder, socket and log, a session gate and an Arch package with its own dependencies. A weekly check tested the patches on the latest Alacritty release. | Build |
+| Mon 7 Dec 2026 | The project moved to its own repository. It got the Lapin UX layout: README, contribution and security guides, templates and a technical reference. | Docs |
+| Mon 7 Dec 2026 | The project moved to COSMIC Terminal epoch-1.11.0. It got its own names, the Lapin look from the prototype (title bar, tabs, menu, Settings, About) and a window that asks before it pastes text with a line break. The weekly check now follows the tags of COSMIC Terminal. | Build |
+| Thu 24 Dec 2026 | The project got the name Burrow: the project, the repository `znraznra/burrow` and the window title. The package, the command and the settings keep their names until the move to iced. The plan is in ICED-PORT-PLAN.md. | Docs |

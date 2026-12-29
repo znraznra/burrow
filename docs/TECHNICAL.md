@@ -1,21 +1,33 @@
 # Technical reference
 
-[Back to the README](../README.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Work log](WORKLOG.md)
+[Back to the README](../README.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Work log](WORKLOG.md) · [Gallery](GALLERY.md)
 
-This is the overview of how Burrow is built. The detail is split into one file per area under [`technical/`](technical/), so parallel changes don't collide:
+This page is an overview of how Burrow is built. The details are in one file for each area under [`technical/`](technical/). This way, two changes at the same time do not collide.
 
 | Area | What it covers |
 |---|---|
-| [Terminal](technical/terminal.md) | Names, session gate, default terminal, rebuilding the patched tree, the weekly upstream check |
+| [Terminal](technical/terminal.md) | Names, session gate, default terminal, how to rebuild the patched tree, the weekly upstream check |
+| [Gallery](GALLERY.md) | The images of the window and the headless method that makes them |
 
-New areas get their own file here and a line in this table.
+Give each new area its own file. Add a line for it in this table.
 
 ## Privacy rule
 
-Terminal makes no network connections of its own. It stores its settings only in its own folder, `~/.config/cosmic/dev.lapinux.Terminal`. It never reads or writes COSMIC Terminal's settings (`com.system76.CosmicTerm`) or Alacritty's config.
+Burrow makes no network connections of its own. It keeps its settings only in its own folder, `~/.config/cosmic/dev.lapinux.Terminal`. It never reads or writes the COSMIC Terminal settings (`com.system76.CosmicTerm`). It never reads the Alacritty configuration.
 
 ## Build notes
 
 - `makepkg` needs `cargo`, `git`, `just`, `clang` and `pkgconf`.
-- It runs on x86_64 and aarch64.
-- The package installs `/usr/bin/lapin-ux-terminal`, a desktop entry, a metainfo file, the app icon, COSMIC Terminal's GPL-3.0 licence and `CREDITS.md`. `TERM` is `xterm-256color`, as in COSMIC Terminal.
+- The package builds for x86_64 and aarch64.
+- The package installs these items:
+  - `/usr/bin/lapin-ux-terminal`
+  - a desktop entry
+  - a metainfo file
+  - the app icon
+  - the GPL-3.0 licence of COSMIC Terminal
+  - `CREDITS.md`
+- `TERM` is `xterm-256color`, the same as in COSMIC Terminal.
+
+## Images
+
+The images in `docs/assets/screenshots/` come from `tools/screenshots/capture.sh`. The script runs Burrow in a headless GNOME Shell. When the window changes, run the script again and commit the new images. [The gallery](GALLERY.md#how-the-images-were-made) describes the method and its limits.
