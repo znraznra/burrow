@@ -17,7 +17,7 @@ package:
 | App ID / window class | `dev.lapinux.Terminal` | `com.system76.CosmicTerm` |
 | Window title | Burrow | COSMIC Terminal |
 | Settings | `~/.config/cosmic/dev.lapinux.Terminal/v1/` | `~/.config/cosmic/com.system76.CosmicTerm/v1/` |
-| Icon | `dev.lapinux.Terminal` (the `>_` icon) | `com.system76.CosmicTerm` |
+| Icon | `dev.lapinux.Terminal` (a white rabbit leaping over a cursor, on a blue tile) | `com.system76.CosmicTerm` |
 | `TERM` | `xterm-256color` | `xterm-256color` |
 
 COSMIC Terminal's settings and Alacritty's config locations (`~/.config/alacritty`,
@@ -28,7 +28,7 @@ or changed. Terminal reads the desktop's light or dark theme, and never writes i
 `src/lapin.rs` holds the gate: `lapin::enabled()` is true when `XDG_CURRENT_DESKTOP` contains
 `LapinUX`, or `LAPIN_UX_TERMINAL=1` forces it. Inside it, Terminal draws the Lapin look:
 
-- A title bar with the app icon and "Burrow" on the left, and minimise, maximise and close.
+- A title bar with the app icon and "Burrow" on the left, and minimise, maximise and close. The title bar and About draw the rabbit from `res/icons/burrow-glyph.svg` on the accent colour. The packaged icon, `res/icons/hicolor/scalable/apps/dev.lapinux.Terminal.svg`, is the same drawing as `docs/assets/burrow-icon.svg`; change them together.
 - Tabs with a close button and a + button for a new tab.
 - A menu with New tab, New window, Settings and About.
 - A Settings window (appearance, font, profile, behaviour) and an About Burrow window.
