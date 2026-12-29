@@ -40,7 +40,7 @@ cd /path/to/burrow/packaging/arch && makepkg -sf && cd ../.. && \
 Each step runs only if the step before it passes. In this way, the script cannot use an old binary after a failed build.
 
 - `-s` makes `makepkg` install missing build dependencies with `pacman`. This asks for your password. If you installed Rust outside the package manager, `makepkg` can still ask for the `cargo` package. Install the missing dependencies first, or let `-s` install them.
-- If you set `BUILDDIR` in `makepkg.conf`, the binary is not in `packaging/arch/pkg`. Use `$BUILDDIR/lapin-ux-terminal/pkg/lapin-ux-terminal/usr/bin/lapin-ux-terminal` in the command.
+- If you set `BUILDDIR` in `makepkg.conf`, the binary is not in `packaging/arch/pkg`. Your shell does not get `BUILDDIR` from that file. Replace `<BUILDDIR>` with the folder that you configured, and use `<BUILDDIR>/lapin-ux-terminal/pkg/lapin-ux-terminal/usr/bin/lapin-ux-terminal` in the command.
 
 Do not use `/usr/bin/lapin-ux-terminal` here. An installed build can be older than your change.
 
