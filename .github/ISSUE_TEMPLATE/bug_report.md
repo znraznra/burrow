@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in Burrow doesn't work or looks wrong
+about: Something in Burrow does not work or looks wrong
 labels: bug
 ---
 
@@ -15,12 +15,12 @@ labels: bug
 **What was running** (the shell, and the program if one was open, for example `bash`, `vim`, `htop`)
 
 **System**
-- Commit (`git rev-parse --short HEAD` in the folder you built from):
-- Session (Lapin UX, COSMIC, another):
+- Commit (`git rev-parse --short HEAD` in the folder where you built Burrow):
+- Session (Lapin UX, COSMIC or other):
 - Graphics (`lspci | grep -i vga`):
 - Monitors (number, resolution, scaling):
 
 **Screenshot**
 
 **Terminal output**
-<!-- Start it from another terminal (`lapin-ux-terminal`), reproduce the problem, and paste the lines printed around it. -->
+<!-- Start Burrow from another terminal (`lapin-ux-terminal`). Cause the problem again. Paste the lines that Burrow prints around it. -->

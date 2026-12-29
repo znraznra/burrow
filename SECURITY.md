@@ -1,69 +1,77 @@
 # Security Policy
 
-Burrow runs the shell and programs you choose, and reads and writes the clipboard. Security problems matter here too. Thank you for helping keep it safe.
+Burrow runs the shell and the programs that you choose. It also reads and writes the clipboard. For this reason, security problems matter. Thank you for helping to keep Burrow safe.
 
 ## Supported versions
 
-Burrow is still a preview, and only the latest code is supported.
+Burrow is a preview. Only the latest code has support.
 
 | Version | Supported |
 |---|---|
-| `main` branch (what `makepkg` builds from) | Yes |
-| Older commits and older installed builds | No: update with `git pull` and build again |
+| `main` branch (the source that `makepkg` builds) | Yes |
+| Older commits and older installed builds | No. Run `git pull` and build again. |
 
-Fixes go into `main`; there are no separate release branches yet.
+Fixes go into `main`. There are no separate release branches yet.
 
 ## Report a vulnerability
 
-**Please don't open a public issue for a security problem.** Report it privately:
+**Do not open a public issue for a security problem.** Report it in private:
 
-1. Open the repository's **Security** tab.
+1. Open the **Security** tab of the repository.
 2. Choose **Report a vulnerability**.
 3. Describe what you found. Only the maintainer can see the report.
 
-Helpful details:
-- what is affected (for example the clipboard, escape sequences, the config file, a patch)
-- the steps to reproduce it, or a short proof of concept
-- what an attacker could do with it, and what they need first (a local account, a malicious program or file output)
-- your build (the commit shown by `git log -1` in the folder you built from) and your Linux distribution
+These details help:
 
-A partial report is fine. Send what you have, and add to it later.
+- what the problem affects (for example the clipboard, escape sequences, the configuration file or a patch)
+- the steps to reproduce the problem, or a short proof of concept
+- what an attacker can do, and what the attacker needs first (for example a local account, a malicious program or malicious file output)
+- your build (the commit that `git log -1` shows in the folder where you built Burrow) and your Linux distribution
+
+A partial report is acceptable. Send what you have. Add more later.
 
 ## What to expect
 
-Burrow is maintained by volunteers, so these are goals, not guarantees:
+Volunteers maintain Burrow. These times are goals. They are not guarantees.
 
-- A first reply within **7 days**.
-- A status update within **14 days**, saying whether it is confirmed and how serious we think it is.
-- A fix for serious problems as soon as it can be made safely. Smaller ones may wait for the next round of work.
-- Credit in the fix notes if you want it. Say so in your report, or ask to stay anonymous.
+- A first reply in **7 days**.
+- A status update in **14 days**. It says if we confirm the problem and how serious we think it is.
+- A fix for a serious problem as soon as we can make it safely. A smaller problem can wait for the next round of work.
+- Credit in the fix notes, if you want it. Say so in your report. You can also ask to stay anonymous.
 
 There is no bug bounty.
 
-Please give us reasonable time to fix a problem before telling anyone else. We will keep you informed, and we will tell you when it is safe to publish.
+Give us reasonable time to fix a problem before you tell other people. We tell you what happens. We tell you when it is safe to publish.
 
 ## What counts
 
-These parts handle data from outside the terminal, so reports about them are especially welcome:
+These parts handle data from outside the terminal. Reports about them are very welcome:
 
-- output from a program that makes the terminal read, write or run something it should not (escape sequences, clipboard, title or hyperlink handling)
-- the **settings** in `~/.config/cosmic/dev.lapinux.Terminal`, for example a profile's command or working directory reaching files they shouldn't
-- the **patches** in `packaging/lapin-ux-terminal/`: a change that weakens something COSMIC Terminal protects, or lets pasted text run without the paste sheet inside a Lapin session
-- the **package build**: a way to make `makepkg` run or publish something other than the pinned COSMIC Terminal commit and these patches
+- Output of a program that makes the terminal read, write or run something that it must not. This includes escape sequences and the handling of the clipboard, the title and hyperlinks.
+- The **settings** in `~/.config/cosmic/dev.lapinux.Terminal`. For example, the command or the working directory of a profile reaches files that it must not reach.
+- The **patches** in `packaging/lapin-ux-terminal/`. For example, a change that weakens a protection of COSMIC Terminal. Also, a change that lets pasted text run without the paste window inside a Lapin session.
+- The **package build**. For example, a way to make `makepkg` run or publish something other than the pinned COSMIC Terminal commit and these patches.
 
-## What doesn't
+## What does not count
 
-- Problems in software Terminal is built on, such as COSMIC Terminal itself, libcosmic, Alacritty's terminal library, their Rust crates, or your shell. Please report those to their own projects. If Terminal makes the problem worse, tell us as well.
-- Things that need you to already have full administrator (root) access.
-- Missing "hardening" with no way to exploit it.
-- Everyday bugs, crashes and look problems that aren't a security risk. Please use the normal [issue tracker](https://github.com/znraznra/burrow/issues) for those.
+- Problems in the software that Burrow is built on. These are COSMIC Terminal, libcosmic, the terminal library of Alacritty, their Rust crates and your shell. Report them to their own projects. If Burrow makes the problem worse, also tell us.
+- Problems that need full administrator (root) access first.
+- Missing hardening with no way to attack it.
+- Everyday bugs, crashes and display problems that are not a security risk. Use the [issue tracker](https://github.com/znraznra/burrow/issues) for these.
 
-## Acting in good faith
+## Good faith
 
-If you look for problems carefully and follow this policy (test only on your own machines, don't touch other people's data, don't disrupt other people's use, and report privately), we will treat it as help, not as an attack, and we won't pursue it.
+You can look for problems if you follow this policy:
 
-## Staying safe while it's a preview
+- Test only on your own machines.
+- Do not touch the data of other people.
+- Do not disturb the use of other people.
+- Report in private.
 
-- Build and install from this repository only.
-- Keep your system updated.
-- Don't paste commands from people you don't trust into any terminal.
+We treat this as help. We do not treat it as an attack. We do not take action against you.
+
+## Stay safe in the preview
+
+- Build and install only from this repository.
+- Keep your system up to date.
+- Do not paste commands from people that you do not trust into any terminal.
